@@ -18,4 +18,8 @@ test("countDeliverySteps rejects non-array inputs", () => {
 test("countDeliverySteps rejects arrays with non-string elements", () => {
   assert.throws(() => countDeliverySteps(["build", 42]), TypeError);
   assert.throws(() => countDeliverySteps([null]), TypeError);
+
+  const steps = [42];
+  steps[Symbol.iterator] = function* () {};
+  assert.throws(() => countDeliverySteps(steps), TypeError);
 });
