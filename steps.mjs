@@ -1,3 +1,8 @@
+// Shared delivery fixture.
+export function deliverySteps() {
+  return ["prepare", "build", "review", "notify", "archive"];
+}
+
 export function countDeliverySteps(steps) {
   if (!Array.isArray(steps)) {
     throw new TypeError("Expected an array of steps");
